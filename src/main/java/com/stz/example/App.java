@@ -1,7 +1,8 @@
-package com.stz;
+package com.stz.example;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
+import com.stz.PayOrderDO;
 import com.ververica.cdc.connectors.mysql.source.MySqlSource;
 import com.ververica.cdc.connectors.mysql.table.StartupOptions;
 import com.ververica.cdc.debezium.JsonDebeziumDeserializationSchema;
@@ -51,11 +52,12 @@ public class App
         env.fromSource(mySqlSource, WatermarkStrategy.noWatermarks(), "MySQL-CDC")
                 //并行度为1 单线程处理数据。
                 .setParallelism(1)
-                /*.map(jsonStr -> {
+                .map(jsonStr -> {
                     // 解析原始数据
+
                     JSONObject fullJson = JSON.parseObject(jsonStr);
                     String op = fullJson.getString("op");
-
+                    System.out.println("jsonStr("+op+"):"+jsonStr);
                     // CDC 数据结构中，真正的字段在 "after" (增改) 或 "before" (删) 节点下
                     JSONObject data = fullJson.getJSONObject("after");
                     if ("d".equals(op)) {
@@ -63,13 +65,13 @@ public class App
                     }
 
                     // 转换为实体类
-                    PayOrderDO user = data.toJavaObject(PayOrderDO.class);
-                    user.setOp(op);
-                    return user;
+                    PayOrderDO payOrderDO = data.toJavaObject(PayOrderDO.class);
+                    payOrderDO.setOp(op);
+                    return payOrderDO;
                 })
                 // 2. 现在你可以直接对对象进行操作了
-                .filter(user -> "c".equals(user.getOp()) || "u".equals(user.getOp())) // 比如只处理增改
-                */.print("ParsedData >>> ");
+                .filter(payOrderDO -> "c".equals(payOrderDO.getOp()) || "u".equals(payOrderDO.getOp())) // 比如只处理增改
+                .print("ParsedData >>> ");
 
         env.execute("Flink 1.18 Stable CDC Demo");
     }

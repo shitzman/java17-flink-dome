@@ -20,13 +20,37 @@
     </appender>
 
     <!-- 屏蔽Debzium的DEBUG日志 -->
-    <logger name="io.debezium" level="INFO" additivity="false">
+    <logger name="io.debezium" level="WARN" additivity="false">
         <appender-ref ref="STDOUT"/>
         <appender-ref ref="FILE"/>
     </logger>
 
     <!-- 屏蔽Flink相关DEBUG日志 -->
-    <logger name="org.apache.flink" level="INFO" additivity="false">
+    <logger name="org.apache.flink" level="WARN" additivity="false">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    
+    <!-- 屏蔽Source Coordinator的详细注册日志 -->
+    <logger name="org.apache.flink.runtime.source.coordinator" level="WARN" additivity="false">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    
+    <!-- 屏蔽MySQL CDC源的详细日志 -->
+    <logger name="com.ververica.cdc.connectors.mysql" level="WARN" additivity="false">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    
+    <!-- 屏蔽MySQL CDC表分区和split相关的详细日志 -->
+    <logger name="com.ververica.cdc.connectors.mysql.source.assigners" level="WARN" additivity="false">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    
+    <!-- 屏蔽Binlog相关的详细调试信息 -->
+    <logger name="com.ververica.cdc.connectors.mysql.source.reader" level="WARN" additivity="false">
         <appender-ref ref="STDOUT"/>
         <appender-ref ref="FILE"/>
     </logger>

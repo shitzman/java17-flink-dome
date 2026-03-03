@@ -1,5 +1,6 @@
 package com.stz;
 
+import com.alibaba.fastjson2.annotation.JSONField;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -21,54 +22,67 @@ public class PayOrderDO extends BaseDO {
     /**
      * 支付订单号
      */
+    @JSONField(name = "pay_order_id")
     private String payOrderId;
     /**
      * 商户号
      */
+    @JSONField(name = "mch_no")
     private String mchNo;
     /**
      * 服务商号
      */
+    @JSONField(name = "isv_no")
     private String isvNo;
     /**
      * 门店id
      */
+    @JSONField(name = "store_no")
     private String storeNo;
     /**
      * 码牌id
      */
+    @JSONField(name = "qr_code_no")
     private String qrCodeNo;
     /**
      * 市场编号
      */
+    @JSONField(name = "market_no")
     private String marketNo;
     /**
      * 应用ID
      */
+    @JSONField(name = "app_id")
     private String appId;
     /**
      * 商户名称
      */
+    @JSONField(name = "mch_name")
     private String mchName;
     /**
      * 类型: 1-普通商户, 2-特约商户(服务商模式)
      */
+    @JSONField(name = "mch_type")
     private Integer mchType;
     /**
      * 商户订单号
      */
+    @JSONField(name = "mch_order_no")
     private String mchOrderNo;
     /**
      * 支付接口代码
      */
+    @JSONField(name = "if_code")
     private String ifCode;
     /**
      * 支付方式代码
      */
+    @JSONField(name = "way_code")
     private String wayCode;
     /**
      * 支付金额,单位分
      */
+    @JSONField(name = "amount")
     private Long amount;
     /**
      * 商户手续费费率快照
